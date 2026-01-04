@@ -7,7 +7,8 @@ import 'package:get_it/get_it.dart';
 
 final getIt = GetIt.instance;
 void setup() {
-  getIt.registerLazySingleton(() => ToDoLocalDataSource());
+  // getIt.registerLazySingleton(() => ToDoLocalDataSource());
+    getIt.registerLazySingleton<ToDoLocalDataSource>(() => ToDoLocalDataSource.instance);
   getIt.registerLazySingleton<TodoRepository>(() => TodoReposImpl(getIt()));
 
   //Usecases

@@ -4,6 +4,9 @@ import 'package:sqflite/sqflite.dart';
 import 'package:sqflite/sqlite_api.dart';
 
 class ToDoLocalDataSource {
+  static final ToDoLocalDataSource instance = ToDoLocalDataSource._();
+  ToDoLocalDataSource._();
+
   static Database? _db;
 
   Future<Database> get db async {

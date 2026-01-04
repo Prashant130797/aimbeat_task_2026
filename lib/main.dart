@@ -2,14 +2,23 @@ import 'package:aimbeat_tech_project/core/dep_injection/deep_injection.dart';
 import 'package:aimbeat_tech_project/features/presentation/bloc/todoBloc.dart';
 import 'package:aimbeat_tech_project/features/presentation/bloc/todoEvent.dart';
 import 'package:aimbeat_tech_project/features/presentation/pages/todoPages.dart';
+import 'package:aimbeat_tech_project/normal_flow/NormalBloc/norTodoBloc.dart';
+import 'package:aimbeat_tech_project/normal_flow/NormalBloc/norTodoEvent.dart';
+import 'package:aimbeat_tech_project/normal_flow/pages/nortodoPage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 void main() {
   setup();
-  runApp(MultiBlocProvider(providers: [
-    BlocProvider(create: (context) => getIt<TodoBloc>()..add(LoadTodos()),)
-  ],child: const MyApp()));
+  runApp(
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => getIt<TodoBloc>()..add(LoadTodos())),
+        BlocProvider(create: (context) => NorTodoBloc()..add(NorLoadTodos())),
+      ],
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -38,9 +47,8 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home:  TodoPage(),
+      // home: TodoPage(),
+      home: NorTodoPage(),
     );
   }
 }
-
-
